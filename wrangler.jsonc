@@ -17,7 +17,7 @@
 		"enabled": true,
 	},
 	"vars": {
-		"SERVER_NAME": "Xander's Maven Server",
+		"SERVER_NAME": "ElectricSteve's Maven Server",
 		"REPOSITORIES": "releases,snapshots",
 		"CHECKSUM_VALIDATION": "true",
 		"CHECKSUM_AUTOGENERATION": "true",
@@ -47,7 +47,7 @@
 		{
 			"binding": "DB",
 			"database_name": "maven-db",
-			"database_id": "d518bed9-8b41-4a3e-b59e-f11e3a6af9e7",
+			"database_id": "562137de-83ff-483d-807f-c31375628164",
 		},
 	],
 	"r2_buckets": [
@@ -64,8 +64,8 @@
 	],
 	"routes": [
 		{
-			"pattern": "maven.isxander.dev",
-			"zone_name": "isxander.dev",
+			"pattern": "maven.electricsteve.dev",
+			"zone_name": "electricsteve.dev",
 			"custom_domain": true,
 		},
 	],
