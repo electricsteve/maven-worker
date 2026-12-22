@@ -32,7 +32,7 @@ export const Layout = ({ children }: { children?: any }) => (
 					<header class="page-header">
 						<h1>{env.SERVER_NAME}</h1>
 
-						<a href="https://github.com/isXander/xander-maven-worker" target="_blank">
+						<a href="https://github.com/electricsteve/maven-worker" target="_blank">
 							View source code
 						</a>
 					</header>
