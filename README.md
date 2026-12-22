@@ -8,7 +8,8 @@ A Maven Server in the form of a Cloudflare Worker, using Cloudflare R2 for stora
   - Waits 5 seconds after the last upload per-artifact and then regenerates the `maven-metadata.xml` file
   - Uses Durable Objects
 - Web UI for browsing uploaded artifacts, at `/web/`
-  - Uses HTMX, extremely minimal and fast web UI with caching
+  - Uses HTMX; boosted navigation extracts the content area from a consistent full-page response
+  - UI responses are not cached, preventing full-page and partial-response mismatches
 - Optionally enforceable immutability
 - Uses [Cloudflare Workers Cache](https://blog.cloudflare.com/workers-cache/):
   - Immutable data: `public, max-age=3600, immutable, stale-while-revalidate=31536000`

@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { getBucket, getRepositories, MUTABLE_CACHE_CONTROL } from './utils';
+import { getBucket, getRepositories } from './utils';
 import { html } from 'hono/html';
 import type { Context } from 'hono';
 import { env } from 'cloudflare:workers';
@@ -21,7 +21,12 @@ export const Layout = ({ children }: { children?: any }) => (
 			></script>
 			<link rel="stylesheet" href={`/style.css?v=${env.CF_VERSION_METADATA.id}`} />
 		</head>
-		<body hx-boost="true" hx-target="#content" hx-swap="innerHTML show:window:top">
+		<body
+			hx-boost="true"
+			hx-target="#content"
+			hx-select="#content"
+			hx-swap="innerHTML show:window:top"
+		>
 			<main>
 				<div class="container">
 					<header class="page-header">
@@ -41,20 +46,19 @@ export const Layout = ({ children }: { children?: any }) => (
 );
 
 function renderContent(c: Context<{ Bindings: Env }>, content: any) {
-	if (c.req.header('hx-request') === 'true' || c.req.header('HX-Request') === 'true') {
-		return c.html(content);
-	}
+	// Always serve the same document shape. HTMX extracts #content from the
+	// response, while ordinary browser navigation receives the full page.
+	// Do not cache this URL: full-page and fragment responses must never be mixed.
+	c.header('Cache-Control', 'no-store');
 	return c.html(html`<!DOCTYPE html>${(<Layout>{content}</Layout>)}`);
 }
 
 export const ui = new Hono<{ Bindings: Env }>({ strict: false });
 
-// This endpoint returns HTML fragments for HTMX
+// HTMX extracts #content from the full document returned by these routes.
 ui.get('/', async (c) => {
 	// List all repositories (R2 bindings)
 	const bindings = getRepositories(c.env).sort();
-
-	c.header('Cache-Control', MUTABLE_CACHE_CONTROL);
 
 	return renderContent(
 		c,
@@ -73,8 +77,6 @@ ui.get('/:repo/*', async (c) => {
 	let path = c.req.path.substring(`/web/${repo}`.length);
 	if (path.startsWith('/')) path = path.substring(1);
 	if (path.length > 0 && !path.endsWith('/')) path += '/';
-
-	c.header('Cache-Control', MUTABLE_CACHE_CONTROL);
 
 	const bucket = getBucket(c.env, repo);
 	if (!bucket) {
